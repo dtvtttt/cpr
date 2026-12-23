@@ -1,0 +1,152 @@
+<!doctype html><html lang="vi" translate="no"><meta name="google" content="notranslate"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Biology | Adult CPR • Ép tim ngoài lồng ngực</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#f3f9ff;background:#061628}main{max-width:1260px;margin:auto;padding:8px;display:grid;gap:7px}header,nav,footer,.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{border-bottom:1px solid #254259;padding-bottom:6px}img{width:40px}strong{color:#65efda}h1{font-size:19px;margin:0 auto 0 9px}small{display:block;font-size:.9em;font-weight:400;color:#c5d7e8;margin-top:2px}button,select{padding:8px 11px;font:bold 14px Arial;color:white;border-radius:8px;background:#153049;border:1px solid #3e6079;cursor:pointer}button.on,#play{background:#68efd4;color:#092231}button.on small{color:#08283c}button:hover{border-color:#68efd4}#warning{color:#ffdb91;text-align:center;font-weight:bold;font-size:14px}#art{display:grid;grid-template-columns:1.15fr 1fr;gap:7px}#art canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;background:#0d293f;border-radius:12px}#tabs button{flex:1}#note{background:#123149;padding:10px 14px;line-height:1.3;border-left:4px solid #69ecd3;border-radius:8px;min-height:71px}footer{justify-content:center}#meter{flex:1;min-width:80px;accent-color:#69ecd3;height:14px}#clock{font-variant-numeric:tabular-nums}#refs{text-align:center;font-size:13px;color:#aac6d8}a{color:#86cfea}#rate{color:#ffdf9c}#full{font-size:19px;padding:4px 10px}
+.show main{height:100dvh;max-width:none;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:5px}.show #art{grid-template-rows:minmax(0,1fr)}.show #refs{display:none}.show h1 small,.show #tabs small{display:inline;margin-left:7px}.show #note{min-height:0;font-size:14px;padding:6px 11px}.show h1{font-size:17px}
+@media(max-width:1000px){button,select{font-size:12px;padding:6px}#tabs button{min-width:0}.show #tabs small,.show h1 small,strong{display:none}#warning{font-size:12px}footer{font-size:12px}#heading{font-size:16px}}
+@media(max-width:680px){#art{grid-template-columns:1fr}.show #art{grid-template-rows:repeat(2,minmax(0,1fr))}header{justify-content:center}h1{width:100%;text-align:center;order:4}#heading small{display:inline;margin-left:6px}.show h1{display:none}#logo{width:28px}main{padding:4px}button,select{font-size:11px;padding:6px 4px}#note,.show #note{font-size:12px}#meter{display:none}#tabs button{flex:1 0 28%}#warning{font-size:11px}}
+</style><main><header><img id="logo" alt="DTV"><strong>Biology</strong><h1 id="heading"></h1><div id="views" class="group"></div><div id="langs" class="group"></div><button id="full" title="Toàn màn hình">⛶</button></header>
+<div id="warning"></div><div id="art"><canvas id="left" width="1280" height="830" aria-label="Tư thế ép tim"></canvas><canvas id="right" width="1110" height="830" aria-label="Vị trí tay và độ sâu ép"></canvas></div>
+<footer><button id="play"></button><button id="reset">↺</button><span id="rate"></span><select id="bpm" aria-label="Nhịp ép mỗi phút"><option>100</option><option>105</option><option selected>110</option><option>115</option><option>120</option></select><button id="sound"></button><progress id="meter" max="60" value="0"></progress><span id="clock"></span></footer>
+<nav id="tabs"></nav><div id="note"></div><div id="refs">Việt Nam · 115　|　<a target="_blank" rel="noopener" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines">Resuscitation Council UK · Adult BLS 2025</a></div></main>
+<canvas id="cv" width="2390" height="830" hidden></canvas><script>
+const emblem=new Image();emblem.src='data:image/webp;base64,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';
+const c=cv.getContext('2d'),old='#84caff',fresh='#55ecc7',rna='#ffc35f',ink='#061628',white='#f3f9ff',soft='#c2d7e8',colors={A:'#63e6ae',T:'#ff8e9d',G:'#ffd05d',C:'#76bfff',U:'#dfadff'},comp={A:'T',T:'A',G:'C',C:'G'};
+let t=0,last=null,running=true;
+function text(s,x,y,n,color=white,align='center',w=700){c.fillStyle=color;c.textAlign=align;c.font=w+' '+n+'px Liberation Sans, Arial';c.fillText(s,x,y)}
+function bar(x,y,u,z,col,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.stroke()}
+function box(x,y,w,h,col,r=9){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+const blue='#449ffd',red='#ff6579',O='#67f8dc',C='#ffce65',pi=Math.PI;
+function oval(x,y,a,b,col,edge,w=2,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,pi*2);c.fillStyle=col;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
+function vec(x,y,u,z,col,w=4){let a=Math.atan2(z-y,u-x);bar(x,y,u,z,col,w);for(let q of [-.58,.58])bar(u,z,u-12*Math.cos(a+q),z-12*Math.sin(a+q),col,w)}
+function curve(s){let a=Math.max(0,Math.min(1,s));return a*a*(3-2*a)}
+
+const $=id=>document.getElementById(id);
+$('logo').src=emblem.src;
+function pair(s){let [a,b]=s.split('|');return !b||b===a?[a]:lang?[lang===1?a:b]:[a,b]}
+function html(s){let [a,b]=pair(s);return a+(b?'<small>'+b+'</small>':'')}
+function one(s){return pair(s).join(' / ')}
+function lab(s,x,y,n=19,col=white,w=390){
+ let ls=pair(s);ls.forEach((q,i)=>{let size=i?n-2:n;c.font='bold '+size+'px Arial';size=Math.min(size,size*w/Math.max(1,c.measureText(q).width));text(q,x,y+(i?1.08*n:0),size,i?soft:col)})
+}
+function dot(x,y,r,col){oval(x,y,r,r,col)}
+function shape(d,a,b,w=3){let p=new Path2D(d);if(a){c.fillStyle=a;c.fill(p)}if(b){c.strokeStyle=b;c.lineWidth=w;c.stroke(p)}}
+function travel(path,f){f=Math.max(0,Math.min(.99999,f))*(path.length-1);let i=Math.floor(f),q=f-i;return path[i].map((x,j)=>x+(path[i+1][j]-x)*q)}
+function pipe(path,col,w){c.beginPath();path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function stream(path,v,col,n=4,r=6){for(let i=0;i<n;i++){let [x,y]=travel(path,(i/n+v)%1);dot(x,y,r,col)}}
+function group(id,labels,index,handle,stack=false){
+ let el=$(id);el.replaceChildren();labels.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML=stack?html(s):one(s);b.className=i===index?'on':'';b.onclick=()=>handle(i);el.append(b)})
+}
+let lang=0,show=false,step=0,audio,beep=false,bpm=110,prev=0,previousMinute=0
+c.scale(2,2);c.lineCap=c.lineJoin='round';
+const tabs=['Recognize|Nhận biết','Call 115|Gọi 115','Position|Tư thế','Hands|Đặt tay','Compress|Ép ngực','AED|Máy AED']
+const notes=[
+'Check scene safety. Tap the shoulders and call out. If the adult is unresponsive, call for help immediately. Gasping is not normal breathing.|Đảm bảo nơi tiếp cận an toàn. Vỗ nhẹ vai và gọi lớn. Nếu người lớn không đáp ứng, gọi trợ giúp ngay. Thở ngáp cá không phải là thở bình thường.',
+'In Vietnam call 115 on speaker, ask someone to bring an AED and follow the dispatcher. If unresponsive and not breathing normally, begin CPR immediately.|Ở Việt Nam, gọi 115, bật loa ngoài, nhờ người lấy máy AED và làm theo hướng dẫn của tổng đài. Nếu nạn nhân không đáp ứng và không thở bình thường, bắt đầu hồi sức ngay.',
+'Keep the person on their back, preferably on a firm, flat surface. Do not delay CPR to move them from a bed. Kneel beside the chest.|Đặt nạn nhân nằm ngửa, ưu tiên mặt phẳng chắc. Nếu đang nằm trên giường, ép ngay tại chỗ, không trì hoãn để chuyển xuống sàn. Quỳ bên cạnh ngực.',
+'Place the heel of one hand on the lower half of the breastbone. Stack the other hand on top and interlock fingers. Keep pressure off the ribs and the tip of the breastbone.|Đặt gót một bàn tay ở giữa ngực, trên nửa dưới xương ức. Chồng tay kia lên, đan các ngón. Tránh tì lên xương sườn và mũi ức.',
+'Compress 5–6 cm at 100–120/min. Allow full recoil. If untrained, keep compressing. If trained and able, alternate 30 compressions with 2 breaths.|Ép sâu 5–6 cm, nhịp 100–120 lần/phút. Để ngực nở lại hoàn toàn. Chưa được huấn luyện thì ép liên tục. Nếu đã được huấn luyện và có thể thổi ngạt, thực hiện 30 lần ép xen kẽ 2 lần thổi.',
+'Turn on the AED and follow its prompts. Nobody touches the person during analysis or shock. Resume CPR promptly when instructed.|Bật máy khử rung tim tự động (AED) và làm theo hướng dẫn. Không ai chạm nạn nhân khi máy phân tích hoặc phát sốc. Tiếp tục hồi sức ngay khi máy yêu cầu.']
+function label(s,x,y,w,col=white,n=17){lab(s,x,y,n,col,w)}
+function outline(p,col,w){pipe(p,'#092132',w+4);pipe(p,col,w)}
+function side(z){
+ let b=22*z,skin='#f4b895',dark='#ce8c76',teal='#259a9b',navy='#385976'
+ box(0,0,640,415,'#0d293f',0);bar(18,349,620,349,'#81adc3',4)
+ // Kneeling rescuer, seen obliquely
+ outline([[432,204],[364,312],[510,319]],'#294a66',43)
+ outline([[443,215],[398,317],[531,322]],navy,46)
+ bar(530,320,541,286,'#53c9ba',25)
+ c.save();c.translate(0,b)
+ pipe([[259,90],[255,230],[254,268]],dark,26)
+ bar(292,86,237,60,dark,31)
+ oval(209,56,38,43,skin,null,0,-.7)
+ shape('M173 46 Q152 17 191 9 Q247 -8 254 54 L235 81 L219 48 Q196 54 173 46','#273c53','#557290',2)
+ shape('M175 63 L174 85 L192 82',skin);bar(184,65,188,68,'#582f2d',3);dot(222,67,8,dark)
+ shape('M253 66 Q265 33 330 56 Q428 97 469 '+(190-b)+' L410 '+(225-b)+' Q353 153 268 143Z',teal,'#58cfbf',2)
+ shape('M273 81 Q315 96 325 162 L410 '+(225-b)+' Q352 155 269 143Z','#16777e')
+ bar(270,105,270,265,skin,30);bar(270,106,270,146,'#40b6a7',44)
+ bar(259,272,288,272,dark,15);bar(265,262,292,262,skin,16)
+ c.restore()
+ // Manikin
+ bar(100,310,176,310,'#efb498',43)
+ oval(85,305,52,42,'#e5ac8e','#ffd7ae',2)
+ shape('M76 268 L96 253 L104 274','#edb699');bar(61,272,69,271,'#503946',3);bar(112,275,119,279,'#8d4c45',3)
+ shape('M139 286 Q176 248 229 '+(269+b*.7)+' Q264 '+(277+b)+' 314 '+(272+b*.7)+' L431 284 L431 345 L140 345Z','#5298bb','#89cae3',2)
+ box(397,283,229,63,'#314b69',23)
+ bar(164,320,361,328,'#386e96',34);bar(362,328,412,330,'#dfad92',23)
+ bar(257,274+b,290,274+b,dark,10);bar(261,265+b,288,265+b,skin,13)
+ c.setLineDash([5,6]);bar(270,94+b,270,259+b,'#ffefab',2);bar(216,278,335,278,'#a7e7ff',1.5);c.setLineDash([])
+ vec(224,159,224,236,C,4);bar(306,120,359,79,soft,1.5)
+ label('Shoulders over hands|Vai thẳng trên hai tay',458,53,218,O,18)
+ label('Straight arms|Tay duỗi thẳng',115,162,174,white,18)
+ bar(183,183,250,193,soft,1.4)
+ label('Kneel beside chest|Quỳ cạnh ngực',533,230,180,white)
+ label('On the back • Firm, flat surface|Nằm ngửa • Mặt phẳng chắc',318,377,600,O,19)
+}
+function topView(z){
+ box(0,0,555,415,'#0d293f',0)
+ label('Lower half of sternum|Nửa dưới xương ức',155,26,290,C,19)
+ shape('M122 67 Q124 90 60 95 Q18 96 23 184 L49 192 L55 310 Q150 333 252 310 L256 193 L284 179 Q285 100 248 95 Q186 88 184 67Z','#27526c','#56849f',2)
+ for(let d of [-1,1]){
+ for(let j=0;j<7;j++){let y=114+j*20;shape('M153 '+y+' q'+(d*104)+' -25 '+(d*88)+' '+(32+j*2),null,'#98b9c7',7)}
+ bar(153,105,153+d*71,96,'#b2ccd9',8)
+ }
+ bar(153,111,153,247,'#e4dbbc',17);bar(153,180,153,237,C,17)
+ oval(153,205,28+4*z,28+4*z,'#ffd35555',C,3)
+ if(true){
+ c.save();c.translate(153,205);c.scale(1-z*.06,1-z*.06)
+ for(let h of [1,0]){
+ c.save();c.translate(h*6,h*9)
+ let co=h?'#cc8568':'#ffc59c'
+ box(-22,-23,60,46,co,17)
+ for(let j=0;j<4;j++)bar(20,-15+j*10,70-Math.abs(j-1)*6,-15+j*10,co,8)
+ bar(-3,14,28,32,co,12)
+ for(let j=0;j<3;j++)bar(33,-10+j*10,49,-10+j*10,'#c58368',4)
+ c.restore()}
+ c.restore()}
+ bar(146,235,107,277,C,2);dot(146,212,6,C)
+ label('Heel of hand|Gót bàn tay',108,294,170,C)
+ label('Hands stacked • Fingers interlocked|Hai tay chồng lên nhau • Đan ngón',155,364,295,white,16)
+}
+function render(){
+ let cycles=t*bpm/60,z=(1-Math.cos(cycles*2*pi))/2,n=Math.floor(cycles+.5),minute=Math.floor(t/60),sec=t%60
+ side(z);c.save();c.translate(640,0);topView(z)
+ box(304,10,241,395,'#081e32',14)
+ label('Compressions / min|Lần ép mỗi phút',424,38,226,soft)
+ text(bpm+'',424,110,49,O)
+ label('Depth • 5–6 cm|Độ sâu • 5–6 cm',424,144,222,white)
+ box(338,189,29,132,'#22445c',6);box(338,289,29,20,'#1a8a76',2)
+ for(let i of [0,5,6])text(String(i),320,194+20*i,13,soft)
+ bar(332,189+110*z,374,189+110*z,C,5)
+ label(cycles%1<.5?'Press|Ép xuống':'Recoil|Nhả hết lực',452,211,154,cycles%1<.5?C:O,19)
+ text((5.5*z).toFixed(1)+' cm',452,284,24,white)
+ label('Count this minute|Số lần trong phút',397,358,156,soft,16)
+ text(n-minute*bpm+'',503,378,29,O)
+ c.restore()
+ $('left').getContext('2d').drawImage(cv,0,0,1280,830,0,0,1280,830)
+ $('right').getContext('2d').drawImage(cv,1280,0,1110,830,0,0,1110,830)
+ $('meter').value=sec;$('clock').textContent=Math.floor(sec)+' / 60 s'+(minute?' · '+one('Last min|Phút trước')+' '+bpm:'')
+ if(n>prev&&audio&&beep&&running){
+ let o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime;o.frequency.value=760;g.gain.setValueAtTime(.12,a);g.gain.exponentialRampToValueAtTime(.0001,a+.075);o.connect(g).connect(audio.destination);o.start();o.stop(a+.08)}
+ prev=n
+}
+function playLabel(){$('play').textContent=one(running?'Pause|Dừng':'Play|Phát');$('sound').textContent=one(beep?'Sound on|Có tiếng':'Sound off|Tắt tiếng')}
+function ui(){
+ document.body.classList.toggle('show',show)
+ $('heading').innerHTML=html('Adult CPR|Ép tim ngoài lồng ngực ở người lớn')
+ $('warning').textContent=one('Practice only on a CPR manikin • Never on classmates|Chỉ tập ép trên mô hình CPR • Không ép thử trên người')
+ $('rate').textContent=one('Rate|Nhịp')+' 100–120/min'
+ group('views',['Study|Học tập','Present|Trình chiếu'],+show,i=>{show=!!i;ui()},true)
+ group('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()})
+ group('tabs',tabs,step,i=>{step=i;ui()},true)
+ $('note').innerHTML=html(notes[step]);playLabel();render()
+}
+$('sound').onclick=()=>{if(!audio)audio=new AudioContext();audio.resume();beep=!beep;playLabel()}
+$('play').onclick=()=>{running=!running;last=null;playLabel()}
+$('reset').onclick=()=>{t=prev=0;last=null;render()}
+$('bpm').onchange=e=>{bpm=+e.target.value;$('reset').click()}
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{show=true;ui();document.documentElement.requestFullscreen?.().catch(()=>$('full').textContent='F11')}}
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p'&&!e.repeat){show=!show;ui()}})
+document.addEventListener('visibilitychange',()=>{last=null})
+function tick(now){if(running&&!document.hidden){t+=(now-(last??now))/1000;render()}last=now;requestAnimationFrame(tick)}
+ui();requestAnimationFrame(tick)
+</script></html>
